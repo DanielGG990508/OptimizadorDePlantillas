@@ -1,7 +1,11 @@
+"""Genera la estructura base de un proyecto Python que combina RPA y ML."""
 import os
 
 estructura_proyecto = {
-    "README.md": "# Proyecto Python - RPA + ML\n\nEste proyecto integra un componente de RPA y otro de consumo de modelos de machine learning.",
+    "README.md": (
+        "# Proyecto Python - RPA + ML\n\n"
+        "Este proyecto integra un componente de RPA y otro de consumo de modelos de machine learning."
+    ),
     ".gitignore": "__pycache__/\n*.pyc\n.env\n",
     "requirements.txt": "# Aquí se listan las dependencias del proyecto\n# Ejemplo: requests, scikit-learn, pandas",
     "rpa": {
@@ -40,13 +44,14 @@ def crear_estructura(base_path, estructura):
             with open(ruta, 'w', encoding='utf-8') as archivo:
                 archivo.write(contenido)
 
-def generar_proyecto(nombre_proyecto):
-    base_path = os.path.abspath(nombre_proyecto)
+def generar_proyecto(nombre_proyecto, directorio="."):
+    base_path = os.path.abspath(os.path.join(directorio, nombre_proyecto))
     os.makedirs(base_path, exist_ok=True)
     crear_estructura(base_path, estructura_proyecto)
     print(f"✅ Proyecto generado en: {base_path}")
+    return base_path
 
 # Ejecutar
 if __name__ == "__main__":
-    nombre = input("Ingrese el nombre del proyecto: ")
+    nombre = input("Ingrese el nombre del proyecto: ").strip()
     generar_proyecto(nombre)
